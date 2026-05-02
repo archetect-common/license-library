@@ -1,0 +1,15 @@
+---
+description: "License — SPDX-canonical LICENSE files and source-file headers"
+summary: >
+  Production-grade license library. Prompts for a license choice,
+  renders the full SPDX-canonical LICENSE text into the destination,
+  exposes ATL include partials for source-file header notices, and
+  contributes a `components.license` map (SPDX id, human name, file
+  path, header include) for parent archetypes to weave into manifests
+  and templates. Supports Apache-2.0, MIT, GPL-3.0, BSD-3-Clause, and
+  None. Two-phase API mirrors scm-library.
+authors: ["Jimmie Fulton <jimmie.fulton@gmail.com>"]
+tags: ["library", "license", "prompts"]
+
+requires:
+  archetect: "3.0.0"
