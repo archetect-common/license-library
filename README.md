@@ -83,6 +83,29 @@ When there's nothing to do between prompt and finalize, use `run`:
 require("license").run(context, { destination = project_dir })
 ```
 
+## Usage — `catalog.render()` one-shot
+
+Skip `library: true` when you don't need to split prompt from file writes. The
+shim calls `run(context)` which handles both phases in one shot, and the
+catalog-level `destination` controls where `LICENSE` is written:
+
+```yaml
+# parent archetype.yaml
+catalog:
+  license:
+    source: "https://github.com/archetect-common/license-library.git#v1"
+```
+
+```lua
+-- parent archetype.lua
+-- Pre-set license to skip the interactive prompt.
+context:set("license", "MIT")
+context:merge(catalog.render("license", context, { destination = context:get("project-name") }))
+-- context now has components.license.spdx, components.license.name, etc.
+```
+
+Use `context:merge()` to absorb `components.license.*` into the parent context.
+
 ## Standalone usage
 
 ```
